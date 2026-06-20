@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPAM Systems — Stock Share Price</title>
+  <style>
+    :root {
+      --bg: #0f1620;
+      --card: #182434;
+      --accent: #2dd4bf;
+      --up: #22c55e;
+      --down: #ef4444;
+      --text: #e6edf3;
+      --muted: #8b9bb0;
+      --border: #243447;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 32px 24px 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header h1 { margin: 0; font-size: 1.9rem; }
+    header .ticker {
+      color: var(--muted);
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 0 24px 48px; }
+
+    .quote {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin: 16px 0 8px;
+      flex-wrap: wrap;
+    }
+    .quote .price { font-size: 2.6rem; font-weight: 700; }
+    .quote .change { font-size: 1.1rem; font-weight: 600; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .card .value { font-size: 1.3rem; font-weight: 600; margin-top: 6px; }
+
+    h2 { margin-top: 36px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+    tbody tr:hover { background: rgba(45, 212, 191, 0.06); }
+
+    .note {
+      margin-top: 32px;
+      padding: 14px 16px;
+      background: rgba(45, 212, 191, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer { max-width: 960px; margin: 0 auto; padding: 24px; color: var(--muted); font-size: 0.8rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EPAM Systems, Inc.</h1>
+    <div class="ticker">NYSE: EPAM &nbsp;·&nbsp; Information Technology &nbsp;·&nbsp; USD</div>
+  </header>
+
+  <main>
+    <section class="quote">
+      <span class="price">$184.20</span>
+      <span class="change up">+$3.45 (+1.91%)</span>
+    </section>
+    <p style="color: var(--muted); margin-top: 0;">Last updated: sample data — replace with a live feed.</p>
+
+    <section class="grid">
+      <div class="card"><div class="label">Open</div><div class="value">$181.10</div></div>
+      <div class="card"><div class="label">Day High</div><div class="value">$185.60</div></div>
+      <div class="card"><div class="label">Day Low</div><div class="value">$180.40</div></div>
+      <div class="card"><div class="label">Prev. Close</div><div class="value">$180.75</div></div>
+      <div class="card"><div class="label">Volume</div><div class="value">1.12M</div></div>
+      <div class="card"><div class="label">Market Cap</div><div class="value">$10.5B</div></div>
+      <div class="card"><div class="label">52-Wk High</div><div class="value">$285.93</div></div>
+      <div class="card"><div class="label">52-Wk Low</div><div class="value">$157.05</div></div>
+    </section>
+
+    <h2>Recent Closing Prices</h2>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Change</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2026-06-19</td><td>$181.10</td><td>$185.60</td><td>$180.40</td><td>$184.20</td><td class="up">+1.91%</td></tr>
+        <tr><td>2026-06-18</td><td>$179.80</td><td>$182.30</td><td>$179.10</td><td>$180.75</td><td class="up">+0.53%</td></tr>
+        <tr><td>2026-06-17</td><td>$182.40</td><td>$182.90</td><td>$179.50</td><td>$179.80</td><td class="down">-1.43%</td></tr>
+        <tr><td>2026-06-16</td><td>$184.00</td><td>$184.70</td><td>$181.20</td><td>$182.40</td><td class="down">-0.87%</td></tr>
+        <tr><td>2026-06-15</td><td>$183.20</td><td>$185.10</td><td>$182.80</td><td>$184.00</td><td class="up">+0.44%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Key Statistics</h2>
+    <table>
+      <tbody>
+        <tr><td>P/E Ratio (TTM)</td><td>22.4</td></tr>
+        <tr><td>EPS (TTM)</td><td>$8.22</td></tr>
+        <tr><td>Beta</td><td>1.45</td></tr>
+        <tr><td>Dividend Yield</td><td>—</td></tr>
+        <tr><td>Shares Outstanding</td><td>57.0M</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>Note:</strong> The figures on this page are illustrative sample values for layout
+      purposes, not live market data. To show real quotes, connect a market-data API
+      (for example Alpha Vantage, Finnhub, or IEX Cloud) and populate the elements above
+      with the returned values.
+    </div>
+  </main>
+
+  <footer>
+    Built for CODE-ACADEMY · Data shown is for demonstration only and is not investment advice.
+  </footer>
+</body>
+</html>
